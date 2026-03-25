@@ -9,16 +9,16 @@
 
 ---
 
-## Option A: Install via `/update` (recommended)
+## Option A: Install via `/update-reviewsquad` (recommended)
 
-Install the `/update` command once:
+Install the `/update-reviewsquad` command once:
 
 ```bash
-curl -sf "https://raw.githubusercontent.com/Corye-CIC/Review_Squad/main/commands/update.md" \
-  -o ~/.claude/commands/update.md
+curl -sf "https://raw.githubusercontent.com/Corye-CIC/Review_Squad/main/commands/update-reviewsquad.md" \
+  -o ~/.claude/commands/update-reviewsquad.md
 ```
 
-Then run `/update` in Claude Code. It will sync all agents, commands, templates, and hooks from GitHub directly — no local clone required.
+Then run `/update-reviewsquad` in Claude Code. It will sync all agents, commands, templates, and hooks from GitHub directly — no local clone required.
 
 **First run:** downloads everything via the contents API.
 **Subsequent runs:** uses the compare API to download only what changed since your last sync.
@@ -126,7 +126,7 @@ Files synced (3):
     audit.md
     quick.md
     create-agent.md
-    update.md
+    update-reviewsquad.md
   templates/
     ship-presentation.html
   hooks/
