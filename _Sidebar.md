@@ -16,4 +16,4 @@
 **Guides**
 * [[Workflow Guide]]
 * [[Persistent Memory]]
-* [[Review Hook]]
+* [[Review Hooks]]
