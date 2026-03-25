@@ -1,0 +1,135 @@
+# Installation
+
+## Prerequisites
+
+- [Claude Code CLI](https://claude.com/claude-code) with Agent tool support
+- Node.js 18+
+- `gh` CLI (for `/ship` — PR creation and CI monitoring)
+- `jq` (for the async CI watcher script used by `/ship`)
+
+---
+
+## Option A: Install via `/update` (recommended)
+
+Install the `/update` command once:
+
+```bash
+curl -sf "https://raw.githubusercontent.com/Corye-CIC/Review_Squad/main/commands/update.md" \
+  -o ~/.claude/commands/update.md
+```
+
+Then run `/update` in Claude Code. It will sync all agents, commands, templates, and hooks from GitHub directly — no local clone required.
+
+**First run:** downloads everything via the contents API.
+**Subsequent runs:** uses the compare API to download only what changed since your last sync.
+
+---
+
+## Option B: Manual install from clone
+
+```bash
+git clone https://github.com/Corye-CIC/Review_Squad.git
+cd Review_Squad
+
+# Agents
+cp agents/*.md ~/.claude/agents/
+
+# Commands
+cp commands/*.md ~/.claude/commands/
+
+# HTML template (used by /ship)
+mkdir -p ~/.claude/templates
+cp templates/ship-presentation.html ~/.claude/templates/
+
+# Hook
+cp hooks/review-squad-gate.js ~/.claude/hooks/
+```
+
+---
+
+## Hook Setup
+
+The review gate hook fires at natural wrap-up points to suggest running `/review`. Add it to `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.claude/hooks/review-squad-gate.js"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+See [[Review Hook]] for full details on when the hook fires and how to configure it.
+
+---
+
+## Gitignore
+
+Add `.review-squad/` to your project's `.gitignore` — PM Cory's persistent memory is local session state, not portable:
+
+```
+.review-squad/
+```
+
+---
+
+## Staying Up to Date
+
+Run `/update` in Claude Code any time. It:
+
+1. Fetches the latest SHA from the GitHub API
+2. Compares against your local `~/.claude/review-squad-version`
+3. Downloads only changed files
+4. Never overwrites your custom agents (`~/.claude/agents/custom-*.md`)
+5. Reports exactly what synced
+
+```
+Review Squad updated  (abc1234 → def5678)
+
+Files synced (3):
+  agents/jared-review.md
+  commands/quick.md
+  hooks/review-squad-gate.js
+```
+
+---
+
+## Directory Layout (after install)
+
+```
+~/.claude/
+  agents/
+    emily-discuss.md
+    emily-review.md
+    father-christmas-review.md
+    jared-review.md
+    ... (25 agent files total)
+    custom-*.md         ← your custom agents (never touched by /update)
+  commands/
+    discuss.md
+    research.md
+    plan.md
+    consult.md
+    implement.md
+    review.md
+    ship.md
+    audit.md
+    quick.md
+    create-agent.md
+    update.md
+  templates/
+    ship-presentation.html
+  hooks/
+    review-squad-gate.js
+  review-squad-version   ← current installed SHA
+```

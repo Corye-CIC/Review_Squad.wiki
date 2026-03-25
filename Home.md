@@ -1,1 +1,73 @@
-Welcome to the Review_Squad wiki!
+# Review Squad — Documentation
+
+A 6-agent review and development squad for [Claude Code](https://claude.com/claude-code). The squad covers the full development lifecycle from problem exploration through shipping, with specialized agents handling code quality, security, UX, program management, architectural oversight, and product management.
+
+---
+
+## Quick Start
+
+**One-time install:**
+```bash
+curl -sf "https://raw.githubusercontent.com/Corye-CIC/Review_Squad/main/commands/update.md" \
+  -o ~/.claude/commands/update.md
+```
+Then run `/update` in Claude Code to sync everything.
+
+**Most common entry points:**
+
+| I want to... | Use |
+|---|---|
+| Review code I just wrote | `/review` |
+| Quick question / one-off task | `/quick <task>` |
+| Deep dive on a feature | `/consult` → `/implement` → `/review` |
+| Build a project from scratch | `/discuss` → `/research` → `/plan` → `/consult` → `/implement` → `/review` → `/ship` |
+| Create a project-specific agent | `/create-agent` |
+| Stay up to date | `/update` |
+
+---
+
+## Navigation
+
+| Page | What's in it |
+|------|-------------|
+| [[Installation]] | Prerequisites, setup steps, staying up to date |
+| [[The Squad]] | All 6 agents — roles, modes, review scores, blocker rules |
+| [[Lifecycle Commands]] | `/discuss` through `/ship` — what each phase does |
+| [[Quick and Audit]] | `/quick` syntax and dispatch modes, `/audit` |
+| [[Custom Agents]] | `/create-agent` walkthrough — templates, tones, tools |
+| [[Workflow Guide]] | When to use the full lifecycle vs. shortcuts, efficiency tips |
+| [[Persistent Memory]] | PM Cory's cross-session memory system |
+| [[Review Hook]] | The PostToolUse gate hook — setup and behaviour |
+
+---
+
+## The Squad at a Glance
+
+| Agent | Role |
+|-------|------|
+| **Father Christmas (FC)** | Database admin, backend architect, code quality |
+| **Jared** | Full-stack architect, security engineer |
+| **Stevey Boy Choi** | UX/UI designer, frontend, microservices connectivity |
+| **PM Cory** | Program manager, creative challenger, persistent memory |
+| **Nando** | Lead architect, squad director, final technical verdict |
+| **Emily** | Product manager, validation test designer, final reviewer |
+
+---
+
+## The Lifecycle
+
+```
+/discuss → /research → /plan → /consult → /implement → /review → /ship
+```
+
+You can enter at any point. Use `/quick` for tasks that don't need the full lifecycle.
+
+---
+
+## Versions
+
+| Version | What shipped |
+|---------|-------------|
+| **V3.5** | `/create-agent` — interactive custom agent builder. 6 templates, 5-question Q&A, preview before write. Custom agents dispatched via `/quick`, protected from `/update`. |
+| **V3.4** | `/update` rewritten to use curl — no local clone required. SHA-validated, incremental diffs, version tracking. |
+| **V3.3** | Context Pre-Loading Protocol — orchestrator reads all files once, injects into every agent. 6N file reads → 1 per review cycle. |
