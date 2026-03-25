@@ -1,6 +1,6 @@
 # Custom Agents
 
-Build your own agents tailored to your project's domain using `/create-agent`. Custom agents live at `~/.claude/agents/custom-{name}.md`, are never overwritten by `/update`, and dispatch via `/quick` like any squad agent.
+Build your own agents tailored to your project's domain using `/create-agent`. Custom agents live at `~/.claude/agents/custom-{name}.md`, are never overwritten by `/update-reviewsquad`, and dispatch via `/quick` like any squad agent.
 
 ---
 
@@ -126,9 +126,9 @@ You are {NAME} — {role description}.
 
 ---
 
-## Protection from `/update`
+## Protection from `/update-reviewsquad`
 
-`/update` never overwrites files whose basename starts with `custom-`. Your agents are safe through every update.
+`/update-reviewsquad` never overwrites files whose basename starts with `custom-`. Your agents are safe through every update.
 
 ---
 

@@ -41,22 +41,30 @@ cp commands/*.md ~/.claude/commands/
 mkdir -p ~/.claude/templates
 cp templates/ship-presentation.html ~/.claude/templates/
 
-# Hook
+# Hooks
 cp hooks/review-squad-gate.js ~/.claude/hooks/
+cp hooks/review-squad-context-monitor.js ~/.claude/hooks/
 ```
 
 ---
 
 ## Hook Setup
 
-The review gate hook fires at natural wrap-up points to suggest running `/review`. Add it to `~/.claude/settings.json`:
+Two hooks are included. Add both to `~/.claude/settings.json`:
 
 ```json
 {
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.claude/hooks/review-squad-context-monitor.js"
+          }
+        ]
+      },
+      {
         "hooks": [
           {
             "type": "command",
@@ -69,7 +77,7 @@ The review gate hook fires at natural wrap-up points to suggest running `/review
 }
 ```
 
-See [[Review Hook]] for full details on when the hook fires and how to configure it.
+See [[Review Hook]] for full details on both hooks.
 
 ---
 
@@ -85,7 +93,7 @@ Add `.review-squad/` to your project's `.gitignore` — PM Cory's persistent mem
 
 ## Staying Up to Date
 
-Run `/update` in Claude Code any time. It:
+Run `/update-reviewsquad` in Claude Code any time. It:
 
 1. Fetches the latest SHA from the GitHub API
 2. Compares against your local `~/.claude/review-squad-version`
@@ -114,7 +122,7 @@ Files synced (3):
     father-christmas-review.md
     jared-review.md
     ... (25 agent files total)
-    custom-*.md         ← your custom agents (never touched by /update)
+    custom-*.md         ← your custom agents (never touched by /update-reviewsquad)
   commands/
     discuss.md
     research.md
@@ -131,5 +139,6 @@ Files synced (3):
     ship-presentation.html
   hooks/
     review-squad-gate.js
+    review-squad-context-monitor.js
   review-squad-version   ← current installed SHA
 ```

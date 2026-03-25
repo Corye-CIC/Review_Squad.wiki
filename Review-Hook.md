@@ -1,19 +1,26 @@
-# Review Hook
+# Review Hooks
 
-`hooks/review-squad-gate.js` is a PostToolUse hook that monitors your coding session and suggests running `/review` at natural wrap-up points.
+Two PostToolUse hooks ship with the Review Squad. Install both for the full experience.
 
 ---
 
 ## Setup
 
-Add to `~/.claude/settings.json`:
+Add both hooks to `~/.claude/settings.json`:
 
 ```json
 {
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.claude/hooks/review-squad-context-monitor.js"
+          }
+        ]
+      },
+      {
         "hooks": [
           {
             "type": "command",
@@ -28,21 +35,19 @@ Add to `~/.claude/settings.json`:
 
 ---
 
-## When It Fires
+## Review Gate Hook (`review-squad-gate.js`)
 
-**GSD mode** (detected by presence of `.planning/` directory):
-- On phase completion commits
+Monitors your coding session and suggests running `/review` at natural wrap-up points.
 
-**Standard mode:**
+### When It Fires
+
 - Git commit or `git add` with staged changes
 - Test runner invocation (`npm test`, `pytest`, etc.)
 - 5+ files edited followed by a build command
 
 **Debounce:** 10-minute cooldown between advisories — it won't nag you every tool call.
 
----
-
-## Advisory Message
+### Advisory Message
 
 When the hook fires:
 ```
@@ -52,9 +57,7 @@ Consider running the Review Squad before committing.
 
 The hook tracks whether a review was already run in the current session. Once Emily delivers her final verdict (CONFIRM or CHALLENGE), the hook suppresses further advisories for that session.
 
----
-
-## PR Monitoring
+### PR Monitoring
 
 The hook also detects outputs from the async CI watcher script (used by `/ship` for slow pipelines):
 
@@ -68,12 +71,42 @@ These surface in the next session automatically.
 
 ---
 
+## Context Monitor Hook (`review-squad-context-monitor.js`)
+
+Warns when the context window approaches limits so you know when to `/compact` before auto-compaction causes data loss.
+
+### Thresholds
+
+| Level | Context used | Remaining | Action |
+|-------|-------------|-----------|--------|
+| **WARNING** | 65% | 35% | Consider running `/compact Focus on [active feature]` soon |
+| **CRITICAL** | 75% | 25% | Run `/compact` immediately — auto-compaction is imminent |
+
+**Debounce:** fires at most once per 5 tool uses per threshold per session.
+
+### Advisory Messages
+
+**WARNING:**
+```
+Context window WARNING: 65% used, 35% remaining.
+Consider running /compact Focus on [active feature] soon to preserve context quality.
+```
+
+**CRITICAL:**
+```
+Context window CRITICAL: 75% used, 25% remaining.
+Run /compact Focus on [active feature] now to avoid auto-compaction data loss.
+Before compacting, save any critical values (stack traces, config, function names) to a file.
+```
+
+---
+
 ## Staying Up to Date
 
-The hook is updated by `/update` like any other squad file. If `hooks/review-squad-gate.js` changes in an update, you'll see:
+Both hooks are synced by `/update-reviewsquad` like any other squad file. If either hook changes in an update, you'll see:
 
 ```
 NOTICE: hooks/review-squad-gate.js was updated. Verify the hook wiring in settings.json
-still points to the correct path. Hook wiring is NOT auto-updated by /update.
+still points to the correct path. Hook wiring is NOT auto-updated by /update-reviewsquad.
 Check: cat ~/.claude/settings.json | grep review-squad
 ```
