@@ -44,13 +44,16 @@ cp templates/ship-presentation.html ~/.claude/templates/
 # Hooks
 cp hooks/review-squad-gate.js ~/.claude/hooks/
 cp hooks/review-squad-context-monitor.js ~/.claude/hooks/
+cp hooks/review-squad-statusline.js ~/.claude/hooks/
 ```
 
 ---
 
 ## Hook Setup
 
-Two hooks are included. Add both to `~/.claude/settings.json`:
+### PostToolUse hooks
+
+Add both hooks to `~/.claude/settings.json`:
 
 ```json
 {
@@ -77,7 +80,22 @@ Two hooks are included. Add both to `~/.claude/settings.json`:
 }
 ```
 
-See [[Review Hook]] for full details on both hooks.
+### Statusline (required for context monitor)
+
+The context monitor reads context data from a bridge file written by a `statusLine` hook. Add `review-squad-statusline.js` as your `statusLine`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "node ~/.claude/hooks/review-squad-statusline.js"
+  }
+}
+```
+
+This displays a context bar in your status line (`model | dir █████░░░░░ 50%`) and writes the bridge file the context monitor needs. If you already use `gsd-statusline.js`, keep it — it writes the same bridge file and no change is needed.
+
+See [[Review Hooks]] for full details on all three hooks.
 
 ---
 
@@ -140,5 +158,6 @@ Files synced (3):
   hooks/
     review-squad-gate.js
     review-squad-context-monitor.js
+    review-squad-statusline.js
   review-squad-version   ← current installed SHA
 ```

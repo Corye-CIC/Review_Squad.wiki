@@ -1,12 +1,12 @@
 # Review Hooks
 
-Two PostToolUse hooks ship with the Review Squad. Install both for the full experience.
+Two PostToolUse hooks and one statusLine hook ship with the Review Squad. Install all three for the full experience.
 
 ---
 
 ## Setup
 
-Add both hooks to `~/.claude/settings.json`:
+Add the PostToolUse hooks and the statusLine to `~/.claude/settings.json`:
 
 ```json
 {
@@ -29,6 +29,10 @@ Add both hooks to `~/.claude/settings.json`:
         ]
       }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "node ~/.claude/hooks/review-squad-statusline.js"
   }
 }
 ```
@@ -101,9 +105,39 @@ Before compacting, save any critical values (stack traces, config, function name
 
 ---
 
+## Statusline Hook (`review-squad-statusline.js`)
+
+Displays a live context bar in the Claude Code status line and writes the bridge file that the context monitor reads. Required for context warnings to fire.
+
+### Output
+
+```
+claude-sonnet-4-6 | my-project ████████░░ 78%
+```
+
+The bar uses 10 segments: green below 65% used, yellow 65–75%, red above 75%.
+
+### Bridge file
+
+On every render it writes `/tmp/claude-ctx-{session_id}.json`:
+
+```json
+{ "session_id": "...", "remaining_percentage": 22.4, "used_pct": 77.6, "timestamp": 1234567890 }
+```
+
+The context monitor reads this file on each tool use to determine whether to emit an advisory.
+
+### If you already use `gsd-statusline.js`
+
+`gsd-statusline.js` writes the same bridge file. If it's already configured as your `statusLine`, no change is needed — the context monitor will work automatically.
+
+Only one `statusLine` can be active at a time, so don't configure both.
+
+---
+
 ## Staying Up to Date
 
-Both hooks are synced by `/update-reviewsquad` like any other squad file. If either hook changes in an update, you'll see:
+All three hooks are synced by `/update-reviewsquad` like any other squad file. If either hook changes in an update, you'll see:
 
 ```
 NOTICE: hooks/review-squad-gate.js was updated. Verify the hook wiring in settings.json
