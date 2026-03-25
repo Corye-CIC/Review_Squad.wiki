@@ -37,7 +37,7 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | [[Custom Agents]] | `/create-agent` walkthrough — templates, tones, tools |
 | [[Workflow Guide]] | When to use the full lifecycle vs. shortcuts, efficiency tips |
 | [[Persistent Memory]] | PM Cory's cross-session memory system |
-| [[Review Hook]] | The PostToolUse gate hook — setup and behaviour |
+| [[Review Hooks]] | The PostToolUse hooks — review gate and context monitor |
 
 ---
 
