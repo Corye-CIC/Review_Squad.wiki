@@ -154,3 +154,18 @@ Each phase produces artifacts that the next phase consumes automatically. You ca
 **Output:** Merged-ready PR, HTML presentation in `.review-squad/<project>/presentations/`, green CI (or clear escalation)
 
 > **Warning:** `/ship` pushes code and creates PRs. Only invoke when ready to go to remote.
+
+---
+
+## `/agent-chat:on` and `/agent-chat:off` — Agent Chat Server
+
+These are utility commands, not part of the lifecycle pipeline. They control the real-time chat server agents broadcast to during squad runs.
+
+```
+/agent-chat:on     start the server (ports 4000 + 4001)
+/agent-chat:off    stop the server
+```
+
+Once the server is up, open `http://127.0.0.1:4001` to watch the dashboard. Agents broadcast phase milestones, key decisions, and progress notes in real time.
+
+See [[Agent Chat]] for full details.

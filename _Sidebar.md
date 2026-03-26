@@ -17,3 +17,4 @@
 * [[Workflow Guide]]
 * [[Persistent Memory]]
 * [[Review Hooks]]
+* [[Agent Chat]]

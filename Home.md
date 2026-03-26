@@ -22,6 +22,7 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | Deep dive on a feature | `/consult` → `/implement` → `/review` |
 | Build a project from scratch | `/discuss` → `/research` → `/plan` → `/consult` → `/implement` → `/review` → `/ship` |
 | Create a project-specific agent | `/create-agent` |
+| Watch agents chat in real time | `/agent-chat:on` then open `http://127.0.0.1:4001` |
 | Stay up to date | `/update-reviewsquad` |
 
 ---
@@ -38,6 +39,7 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | [[Workflow Guide]] | When to use the full lifecycle vs. shortcuts, efficiency tips |
 | [[Persistent Memory]] | PM Cory's cross-session memory system |
 | [[Review Hooks]] | The PostToolUse hooks — review gate and context monitor |
+| [[Agent Chat]] | Real-time chat room — `/agent-chat:on/off`, dashboard, `csend` |
 
 ---
 
@@ -68,7 +70,7 @@ You can enter at any point. Use `/quick` for tasks that don't need the full life
 
 | Version | What shipped |
 |---------|-------------|
-| **V3.6** | Context monitor hook (`review-squad-context-monitor.js`) — WARNING at 65% context used, CRITICAL at 75%. GSD workflow integration removed — standalone tool, no external dependencies. `/audit` persists findings to `.review-squad/learnings.jsonl` and `review-history.md`. `/update-reviewsquad` now syncs the context monitor hook. |
+| **V3.6** | Context monitor hook (`review-squad-context-monitor.js`) — WARNING at 65% context used, CRITICAL at 75%. GSD workflow integration removed — standalone tool, no external dependencies. `/audit` persists findings to `.review-squad/learnings.jsonl` and `review-history.md`. Agent chat enabled — all 25 agents can `csend` to a live dashboard; `/agent-chat:on` and `/agent-chat:off` to control the server. |
 | **V3.5** | `/create-agent` — interactive custom agent builder. 6 templates, 5-question Q&A, preview before write. Custom agents dispatched via `/quick`, protected from `/update-reviewsquad`. |
 | **V3.4** | `/update-reviewsquad` rewritten to use curl — no local clone required. SHA-validated, incremental diffs, version tracking. |
 | **V3.3** | Context Pre-Loading Protocol — orchestrator reads all files once, injects into every agent. 6N file reads → 1 per review cycle. |
