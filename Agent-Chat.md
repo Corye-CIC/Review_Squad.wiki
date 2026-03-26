@@ -61,13 +61,13 @@ csend <agent-id> <level> "<message>"
 
 ## Saving the Chat Log
 
-### Auto-save — notes are never lost
+### Auto-save — while the server is running
 
-The server automatically writes the full log to `/tmp/agent-chat-log.md`:
+When the server is running, it automatically writes the full log to `/tmp/agent-chat-log.md`:
 - Every 10 messages (live checkpoint)
 - On clean shutdown (SIGTERM/SIGINT)
 
-This means notes survive even if you close a session without running `/agent-chat:off` — the file is always in `/tmp/` from the last flush.
+If the server is not running, `csend` is a no-op — messages are not logged anywhere. You must have `/agent-chat:on` active during squad work to capture agent broadcasts.
 
 ### When you run `/agent-chat:off`
 
