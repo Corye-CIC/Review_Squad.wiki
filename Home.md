@@ -70,6 +70,7 @@ You can enter at any point. Use `/quick` for tasks that don't need the full life
 
 | Version | What shipped |
 |---------|-------------|
+| **V3.7** | Agent quality pass from debate session analysis. Emily: deduplication guard, pre-defined problem fast-track. FC review: cross-agent connections output section. Jared review: proportional threat calibration, cross-reference pass. Stevey review: chain-citing requirement, invisible-bugs ownership, user-visible impact priority. Nando: Emily added to roster, logical fallacy identification, Emily CHALLENGE resolution protocol. PM Cory: receipts-backed challenges, outcome specificity. Cross-cutting: stale copy-paste rules removed, parallel execution contradiction resolved, PM Cory memory carve-out fixed. |
 | **V3.6** | Context monitor hook (`review-squad-context-monitor.js`) — WARNING at 65% context used, CRITICAL at 75%. GSD workflow integration removed — standalone tool, no external dependencies. `/audit` persists findings to `.review-squad/learnings.jsonl` and `review-history.md`. Agent chat enabled — all 25 agents can `csend` to a live dashboard; `/agent-chat:on` and `/agent-chat:off` to control the server. |
 | **V3.5** | `/create-agent` — interactive custom agent builder. 6 templates, 5-question Q&A, preview before write. Custom agents dispatched via `/quick`, protected from `/update-reviewsquad`. |
 | **V3.4** | `/update-reviewsquad` rewritten to use curl — no local clone required. SHA-validated, incremental diffs, version tracking. |
