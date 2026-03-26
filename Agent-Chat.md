@@ -26,7 +26,7 @@ Safe to run when already running — reports the existing PID and URLs. `/agent-
 ```
 /agent-chat:on        ← before starting a squad run
 /consult              ← (or any squad command)
-/agent-chat:off       ← when done
+/agent-chat:off       ← prompts to save the chat log, then stops
 ```
 
 ---
@@ -56,6 +56,44 @@ csend <agent-id> <level> "<message>"
 - `conversation` — progress note or observation
 
 `csend` is fire-and-forget: if the server isn't running, messages are silently dropped and agent execution continues unaffected.
+
+---
+
+## Saving the Chat Log
+
+When you run `/agent-chat:off`, if the session has any messages, you'll be prompted:
+
+```
+Save chat log? (42 messages, room: consult-add-auth-system)
+Save to .review-squad/agent-chat-consult-add-auth-system-2026-03-26-1430.md? (yes / no / custom path)
+```
+
+- **yes** — saves to the default path under `.review-squad/`
+- **no** — skips, stops the server
+- **custom path** — saves to a path you specify
+
+The log is also available at any time while the server is running via `GET http://127.0.0.1:4001/export`.
+
+**Markdown format:**
+```markdown
+# Agent Chat Log
+
+**Room:** consult-add-auth-system
+**Exported:** 2026-03-26T14:30:00.000Z
+**Messages:** 42
+
+---
+
+**14:23:01** · jared · decision
+
+Found existing JWT middleware at `src/auth/jwt.ts` — will reuse rather than rewrite.
+
+---
+
+**14:23:15** · fc · phase
+
+Wave 1 complete. Interfaces defined at `src/types/auth.ts`.
+```
 
 ---
 
