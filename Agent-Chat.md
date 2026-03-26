@@ -61,18 +61,36 @@ csend <agent-id> <level> "<message>"
 
 ## Saving the Chat Log
 
-When you run `/agent-chat:off`, if the session has any messages, you'll be prompted:
+### Auto-save — notes are never lost
+
+The server automatically writes the full log to `/tmp/agent-chat-log.md`:
+- Every 10 messages (live checkpoint)
+- On clean shutdown (SIGTERM/SIGINT)
+
+This means notes survive even if you close a session without running `/agent-chat:off` — the file is always in `/tmp/` from the last flush.
+
+### When you run `/agent-chat:off`
+
+If the session has any messages, you'll be prompted to copy the log to a permanent location:
 
 ```
-Save chat log? (42 messages, room: consult-add-auth-system)
-Save to .review-squad/agent-chat-consult-add-auth-system-2026-03-26-1430.md? (yes / no / custom path)
+Chat log auto-saved to /tmp/agent-chat-log.md (42 messages).
+Copy to permanent location? Default: .review-squad/agent-chat-consult-add-auth-system-2026-03-26-1430.md
+(yes / no / custom path)
 ```
 
-- **yes** — saves to the default path under `.review-squad/`
-- **no** — skips, stops the server
-- **custom path** — saves to a path you specify
+- **yes** — copies to the default path under `.review-squad/`
+- **no** — leaves it at `/tmp/agent-chat-log.md` (survives until the next session overwrites it)
+- **custom path** — copies to a path you specify
 
-The log is also available at any time while the server is running via `GET http://127.0.0.1:4001/export`.
+The original is always kept at `/tmp/agent-chat-log.md` regardless of your choice.
+
+### On-demand export
+
+The log is available at any time while the server is running:
+```bash
+curl http://127.0.0.1:4001/export
+```
 
 **Markdown format:**
 ```markdown
