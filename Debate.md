@@ -1,6 +1,6 @@
 # /debate — Dynamic Topic Debate
 
-Run a structured 3-round debate on any topic. Agents are auto-assigned distinct, defensible positions based on the topic, debate for 3 rounds with genuine back-and-forth, and Nando delivers a binding verdict.
+Run a structured debate on any topic across 3 rounds plus a final falsifiable claims round. Agents are auto-assigned distinct, defensible positions based on the topic, debate with genuine back-and-forth, and Nando delivers a binding verdict.
 
 Requires the agent-chat server to be running. Start it first with `/agent-chat:on`.
 
@@ -43,13 +43,15 @@ Assignments are written to `/tmp/agent-chat-debate.json` and cleared when you ru
 
 ### Rounds
 
-**Round 1 — Opening statements.** Each agent argues their assigned position independently.
+**Round 1 — Opening statements.** Each agent argues their assigned position. Agents are required to acknowledge the strongest counterargument to their position in one sentence, then show why their position still wins (steelman). The `"[Name] didn't just [verb]"` opener is explicitly banned.
 
-**Nando — Interim verdict.** After Round 1, Nando names the current leader, explains why, and explicitly calls out the weakest arguments by agent name. This assessment becomes part of the transcript — agents in Round 2 have it to argue against.
+**Nando — Interim verdict.** After Round 1, Nando names the current leader, explains why, and explicitly calls out the weakest arguments by agent name. Judging criteria are stated in the opening announcement: clarity of position, strength of evidence, quality of rebuttals. This assessment becomes part of the transcript — agents in Round 2 have it to argue against.
 
-**Round 2 — Rebuttals.** Each agent reads the full transcript including Nando's interim verdict. They respond to Nando's assessment, defend their position against the named weaknesses, and challenge the current leader.
+**Round 2 — Rebuttals.** Each agent reads the full transcript including Nando's interim verdict. They must first name the strongest argument made by one other agent and explain why it doesn't beat theirs — then address Nando's critique. Opening with `"Nando called it X — but"` is explicitly blocked.
 
-**Nando — Final verdict.** Nando re-reads the complete transcript and delivers a binding decision. The final verdict opens with either `VERDICT CHANGED:` (naming the agent whose rebuttal shifted the position and why) or `VERDICT STANDS:` (explaining what the rebuttals failed to overcome). No ties. No hedging.
+**Round 3 — Falsifiable claims.** Each agent posts a single sentence: a falsifiable claim that, if proven wrong, would undermine their entire position. Forces agents to commit to a testable prediction rather than retreating to untestable assertions.
+
+**Nando — Final verdict.** Nando re-reads the complete transcript (all three rounds) and delivers a binding decision. The final verdict opens with either `VERDICT CHANGED:` (naming the agent whose rebuttal shifted the position and why) or `VERDICT STANDS:` (explaining what the rebuttals failed to overcome). No ties. No hedging.
 
 ---
 
