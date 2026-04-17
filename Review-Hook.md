@@ -51,6 +51,16 @@ Monitors your coding session and suggests running `/review` at natural wrap-up p
 
 **Debounce:** 10-minute cooldown between advisories — it won't nag you every tool call.
 
+### When It Stays Silent (V4.2)
+
+The hook suppresses the advisory in three cases to keep signal high on real work:
+
+1. **Review_Squad meta-work.** If the current working directory is the Review_Squad repo itself (detected via `git remote get-url origin` matching `/Review_Squad(\.git)?$`), the hook exits silently. The squad reviewing its own changes produces no useful verdict.
+2. **Personal Claude config edits.** If every file edited this session is under `~/.claude/` (commands, agents, hooks, project-rules), the hook exits silently. These are harness config, not project code.
+3. **Pure docs diffs.** If every file edited this session is a README, CHANGELOG, `/docs/` entry, or `*.txt` file, the hook exits silently. Markdown files inside code paths (`/commands/`, `/agents/`, `/skills/`, `/hooks/`, `/templates/`, `/project-rules/`, `/src/`, `/scripts/`) still count as code and will trigger the advisory — those are functional prompts, not docs.
+
+All three skips fail-open: if detection errors (e.g., `git` not available), the hook continues with its normal behavior rather than suppressing incorrectly.
+
 ### Advisory Message
 
 When the hook fires:

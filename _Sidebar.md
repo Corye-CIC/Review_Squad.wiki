@@ -10,6 +10,7 @@
 
 **Commands**
 * [[Lifecycle Commands]]
+* [[Lifecycle Extensions]]
 * [[Quick and Audit]]
 * [[Custom Agents]]
 
@@ -17,4 +18,5 @@
 * [[Workflow Guide]]
 * [[Persistent Memory]]
 * [[Review Hooks]]
+* [[Project Rules]]
 * [[Agent Chat]]

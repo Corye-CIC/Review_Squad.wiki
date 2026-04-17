@@ -18,11 +18,16 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | I want to... | Use |
 |---|---|
 | Review code I just wrote | `/review` |
+| Auto-fix trivial review findings and re-review | `/review-auto` |
+| Save session state before context exhaustion | `/handoff` |
+| Run a phased refactor in parallel worktrees | `/fleet --spec <phased.md> --shards N` |
+| Tune a theme with measurable fitness scoring | `/ui-iterate --theme <palette.ts>` |
 | Quick question / one-off task | `/quick <task>` |
 | Deep dive on a feature | `/consult` → `/implement` → `/review` |
 | Build a project from scratch | `/discuss` → `/research` → `/plan` → `/consult` → `/implement` → `/review` → `/ship` |
 | Create a project-specific agent | `/create-agent` |
 | Watch agents chat in real time | `/agent-chat:on` then open `http://127.0.0.1:4001` |
+| Push a squad change I edited locally | `/sync-upstream` |
 | Stay up to date | `/update-reviewsquad` |
 
 ---
@@ -34,11 +39,13 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | [[Installation]] | Prerequisites, setup steps, staying up to date |
 | [[The Squad]] | All 6 agents — roles, modes, review scores, blocker rules |
 | [[Lifecycle Commands]] | `/discuss` through `/ship` — what each phase does |
+| [[Lifecycle Extensions]] | V4.2 commands: `/handoff`, `/review-auto`, `/fleet`, `/ui-iterate`, `/sync-upstream` |
 | [[Quick and Audit]] | `/quick` syntax and dispatch modes, `/audit` |
 | [[Custom Agents]] | `/create-agent` walkthrough — templates, tones, tools |
 | [[Workflow Guide]] | When to use the full lifecycle vs. shortcuts, efficiency tips |
 | [[Persistent Memory]] | PM Cory's cross-session memory system |
 | [[Review Hooks]] | The PostToolUse hooks — review gate and context monitor |
+| [[Project Rules]] | Opt-in per-project rules: commit hygiene + dev environment |
 | [[Agent Chat]] | Real-time chat room — `/agent-chat:on/off`, dashboard, `csend` |
 
 ---
