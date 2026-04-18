@@ -11,12 +11,14 @@
 **Commands**
 * [[Lifecycle Commands]]
 * [[Lifecycle Extensions]]
+* [[Observability]]
 * [[Quick and Audit]]
 * [[Custom Agents]]
 
 **Guides**
 * [[Workflow Guide]]
 * [[Persistent Memory]]
+* [[Squad Patterns]]
 * [[Review Hooks]]
 * [[Project Rules]]
 * [[Agent Chat]]

@@ -22,6 +22,8 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | Save session state before context exhaustion | `/handoff` |
 | Run a phased refactor in parallel worktrees | `/fleet --spec <phased.md> --shards N` |
 | Tune a theme with measurable fitness scoring | `/ui-iterate --theme <palette.ts>` |
+| Check squad installation integrity | `/squad-health` |
+| See squad usage metrics for the month | `/squad-metrics --period month` |
 | Quick question / one-off task | `/quick <task>` |
 | Deep dive on a feature | `/consult` → `/implement` → `/review` |
 | Build a project from scratch | `/discuss` → `/research` → `/plan` → `/consult` → `/implement` → `/review` → `/ship` |
@@ -46,6 +48,8 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | [[Persistent Memory]] | PM Cory's cross-session memory system |
 | [[Review Hooks]] | The PostToolUse hooks — review gate and context monitor |
 | [[Project Rules]] | Opt-in per-project rules: commit hygiene + dev environment |
+| [[Squad Patterns]] | Cross-project pattern library — Tier A domain + Tier B tooling (V4.3) |
+| [[Observability]] | `/squad-metrics` and `/squad-health` — telemetry + integrity audit (V4.3) |
 | [[Agent Chat]] | Real-time chat room — `/agent-chat:on/off`, dashboard, `csend` |
 
 ---

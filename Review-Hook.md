@@ -1,6 +1,6 @@
 # Review Hooks
 
-Two PostToolUse hooks and one statusLine hook ship with the Review Squad. Install all three for the full experience.
+Three PostToolUse hooks and one statusLine hook ship with the Review Squad (V4.3+). Install all four for the full experience.
 
 ---
 
@@ -145,9 +145,55 @@ Only one `statusLine` can be active at a time, so don't configure both.
 
 ---
 
+## Telemetry Hook (`squad-telemetry.js`) — V4.3+
+
+**Purpose:** Records squad events to `~/.claude/projects/<sanitized-cwd>/memory/squad-metrics.jsonl` so `/squad-metrics` can summarize usage over time.
+
+**What gets captured:**
+- `verdict` — APPROVE / REVISE / BLOCK from Nando, CONFIRM / CHALLENGE from Emily (detected in Agent output)
+- `auto-fix-applied` — per-worker SUCCESS or abort (MULTI-FILE / NOT FOUND / UNEXPECTED) from `/review-auto` dispatches
+- `auto-fix-round` — detected via `chore(auto-fix): round N` commit messages
+- `fleet-shard-complete` — detected via `git worktree remove fleet-wt<N>` commands
+- `command-invoked` — for `/handoff` (`.claude/handoff.md` writes) and `/ui-iterate` (ui-iterations report writes)
+
+**Event schema** (one JSON per line):
+```json
+{
+  "ts": "2026-04-18T10:12:33Z",
+  "session_id": "...",
+  "project": "GSD-CIC",
+  "cwd": "/home/corye/Claude/GSD-CIC",
+  "event": "verdict",
+  "command": "/review",
+  "detail": { "reviewer": "nando", "verdict": "APPROVE" }
+}
+```
+
+**Wiring:**
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/corye/.claude/hooks/squad-telemetry.js\""
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+No matcher — the hook detects squad events internally. Fail-open on any I/O error. Never blocks tool use.
+
+---
+
 ## Staying Up to Date
 
-All three hooks are synced by `/update-reviewsquad` like any other squad file. If either hook changes in an update, you'll see:
+All four hooks are synced by `/update-reviewsquad` like any other squad file. If either hook changes in an update, you'll see:
 
 ```
 NOTICE: hooks/review-squad-gate.js was updated. Verify the hook wiring in settings.json
