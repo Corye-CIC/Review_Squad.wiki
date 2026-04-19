@@ -22,6 +22,7 @@ Aggregates events recorded by `hooks/squad-telemetry.js` into a summary by perio
 - **Auto-fix outcomes** — per-worker SUCCESS, MULTI-FILE, NOT FOUND, UNEXPECTED ERROR
 - **Auto-fix rounds** — detected via `chore(auto-fix): round N` commit messages
 - **Fleet shard completion** — detected via `git worktree remove fleet-wt<N>` commands
+- **Finding overturned** (V5.0) — when Nando dismisses a reviewer's finding as a false positive and emits the `- REVIEWER: <agent> | CLASS: <class> | FINDING: <brief>` tag. Feeds `/squad-report` false-positive aggregation; reviewers overturned on the same class 3+ times get flagged for prompt refinement. See [[Self Improving Squad]] for the format contract.
 
 ### Sample output
 ```

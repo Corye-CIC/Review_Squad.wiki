@@ -24,6 +24,11 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | Tune a theme with measurable fitness scoring | `/ui-iterate --theme <palette.ts>` |
 | Check squad installation integrity | `/squad-health` |
 | See squad usage metrics for the month | `/squad-metrics --period month` |
+| Promote recurring blocker citations across projects | `/squad-learnings` |
+| Check agent files against their canonical references | `/squad-drift` |
+| Monthly executive summary with priorities | `/squad-report` |
+| Review a huge diff without context collapse | `/review` (chunks automatically over 30 files) |
+| Review each commit in a range separately | `/review HEAD~3..HEAD --incremental` |
 | Quick question / one-off task | `/quick <task>` |
 | Deep dive on a feature | `/consult` → `/implement` → `/review` |
 | Build a project from scratch | `/discuss` → `/research` → `/plan` → `/consult` → `/implement` → `/review` → `/ship` |
@@ -50,6 +55,8 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | [[Project Rules]] | Opt-in per-project rules: commit hygiene + dev environment |
 | [[Squad Patterns]] | Cross-project pattern library — Tier A domain + Tier B tooling (V4.3) |
 | [[Observability]] | `/squad-metrics` and `/squad-health` — telemetry + integrity audit (V4.3) |
+| [[Self Improving Squad]] | `/squad-learnings`, `/squad-drift`, `/squad-report` + false-positive tracking (V5.0) |
+| [[Diff Classifier And Chunking]] | `/review` Step 0.5 classifier, Step 3.6 chunking, `--incremental` mode (V5.0) |
 | [[Agent Chat]] | Real-time chat room — `/agent-chat:on/off`, dashboard, `csend` |
 
 ---

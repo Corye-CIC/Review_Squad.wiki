@@ -12,6 +12,8 @@
 * [[Lifecycle Commands]]
 * [[Lifecycle Extensions]]
 * [[Observability]]
+* [[Self Improving Squad]]
+* [[Diff Classifier And Chunking]]
 * [[Quick and Audit]]
 * [[Custom Agents]]
 
