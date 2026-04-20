@@ -29,6 +29,7 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | Monthly executive summary with priorities | `/squad-report` |
 | Review a huge diff without context collapse | `/review` (chunks automatically over 30 files) |
 | Review each commit in a range separately | `/review HEAD~3..HEAD --incremental` |
+| Run the squad on every PR automatically | Wire up `.github/workflows/review-squad.yml` — see [[CI Headless Squad]] |
 | Quick question / one-off task | `/quick <task>` |
 | Deep dive on a feature | `/consult` → `/implement` → `/review` |
 | Build a project from scratch | `/discuss` → `/research` → `/plan` → `/consult` → `/implement` → `/review` → `/ship` |
@@ -57,6 +58,7 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | [[Observability]] | `/squad-metrics` and `/squad-health` — telemetry + integrity audit (V4.3) |
 | [[Self Improving Squad]] | `/squad-learnings`, `/squad-drift`, `/squad-report` + false-positive tracking (V5.0) |
 | [[Diff Classifier And Chunking]] | `/review` Step 0.5 classifier, Step 3.6 chunking, `--incremental` mode (V5.0) |
+| [[CI Headless Squad]] | GitHub Actions workflow, bash wrapper, verdict JSON schema, `--ci` flags (V5.0 Phase 2) |
 | [[Agent Chat]] | Real-time chat room — `/agent-chat:on/off`, dashboard, `csend` |
 
 ---

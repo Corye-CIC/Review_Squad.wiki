@@ -14,6 +14,7 @@
 * [[Observability]]
 * [[Self Improving Squad]]
 * [[Diff Classifier And Chunking]]
+* [[CI Headless Squad]]
 * [[Quick and Audit]]
 * [[Custom Agents]]
 
