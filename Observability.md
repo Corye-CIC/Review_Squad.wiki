@@ -1,6 +1,6 @@
 # Observability
 
-V4.3 adds two commands and one hook for visibility into squad usage and installation health.
+V4.3 adds two commands and one hook for visibility into squad usage and installation health. V5.0 Phase 4 adds the [[Dashboard]] — a read-only visual surface that reads the same telemetry as `/squad-metrics`.
 
 ---
 

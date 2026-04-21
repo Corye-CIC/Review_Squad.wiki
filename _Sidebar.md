@@ -12,6 +12,7 @@
 * [[Lifecycle Commands]]
 * [[Lifecycle Extensions]]
 * [[Observability]]
+* [[Dashboard]]
 * [[Self Improving Squad]]
 * [[Diff Classifier And Chunking]]
 * [[CI Headless Squad]]

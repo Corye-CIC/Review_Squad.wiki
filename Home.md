@@ -35,6 +35,7 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | Build a project from scratch | `/discuss` → `/research` → `/plan` → `/consult` → `/implement` → `/review` → `/ship` |
 | Create a project-specific agent | `/create-agent` |
 | Watch agents chat in real time | `/agent-chat:on` then open `http://127.0.0.1:4001` |
+| See squad verdict trends at a glance | `/dashboard` then open `http://127.0.0.1:4003` |
 | Push a squad change I edited locally | `/sync-upstream` |
 | Share squad learnings with my team | `/squad-sync --push` |
 | Pull shared learnings from my team | `/squad-sync --pull` |
@@ -58,6 +59,7 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | [[Project Rules]] | Opt-in per-project rules: commit hygiene + dev environment |
 | [[Squad Patterns]] | Cross-project pattern library — Tier A domain + Tier B tooling (V4.3) |
 | [[Observability]] | `/squad-metrics` and `/squad-health` — telemetry + integrity audit (V4.3) |
+| [[Dashboard]] | `/dashboard` — read-only visual surface for verdict trends + stats at `127.0.0.1:4003` (V5.0 Phase 4) |
 | [[Self Improving Squad]] | `/squad-learnings`, `/squad-drift`, `/squad-report` + false-positive tracking (V5.0) |
 | [[Diff Classifier And Chunking]] | `/review` Step 0.5 classifier, Step 3.6 chunking, `--incremental` mode (V5.0) |
 | [[CI Headless Squad]] | GitHub Actions workflow, bash wrapper, verdict JSON schema, `--ci` flags (V5.0 Phase 2) |
