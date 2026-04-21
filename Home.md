@@ -36,6 +36,8 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | Create a project-specific agent | `/create-agent` |
 | Watch agents chat in real time | `/agent-chat:on` then open `http://127.0.0.1:4001` |
 | Push a squad change I edited locally | `/sync-upstream` |
+| Share squad learnings with my team | `/squad-sync --push` |
+| Pull shared learnings from my team | `/squad-sync --pull` |
 | Stay up to date | `/update-reviewsquad` |
 
 ---
@@ -59,6 +61,7 @@ Then run `/update-reviewsquad` in Claude Code to sync everything.
 | [[Self Improving Squad]] | `/squad-learnings`, `/squad-drift`, `/squad-report` + false-positive tracking (V5.0) |
 | [[Diff Classifier And Chunking]] | `/review` Step 0.5 classifier, Step 3.6 chunking, `--incremental` mode (V5.0) |
 | [[CI Headless Squad]] | GitHub Actions workflow, bash wrapper, verdict JSON schema, `--ci` flags (V5.0 Phase 2) |
+| [[Team Shared State]] | `/squad-sync` — sync shared squad state to a team git remote (V5.0 Phase 3) |
 | [[Agent Chat]] | Real-time chat room — `/agent-chat:on/off`, dashboard, `csend` |
 
 ---
@@ -90,6 +93,9 @@ You can enter at any point. Use `/quick` for tasks that don't need the full life
 
 | Version | What shipped |
 |---------|-------------|
+| **V5.0 Phase 3** | `/squad-sync` — team shared state. Five subcommands sync `learnings.jsonl`, `patterns.md`, `codebase-map.md`, `review-history.md` to a team-owned git remote. Union dedup on `learnings.jsonl` (never `git merge`). Remote-wins overwrite for the rest. `agent-notes/` is per-user and never synced. SSRF-safe config re-reads, credential-embedded URL rejection, fork push safety, `chmod 700` temp dirs, `.last-push`/`.last-pull` sentinels for honest status. `docs/squad-sync-config-schema.md` documents config schema and migration path. |
+| **V5.0 Phase 2** | CI + headless squad — see [[CI Headless Squad]] |
+| **V5.0 Phase 1** | Self-improving squad + diff classifier — see [[Self Improving Squad]] and [[Diff Classifier And Chunking]] |
 | **V4.1.4** | `/debate` voice discipline + 3-round structure. Class 1: banned `"[Name] didn't just [verb]"` opener; rebuttals must engage a named peer before Nando. Class 2: voice profiles converted to hard RULES — Emily (`"Look"`, ≤6-word sentence, end on human/dollar, dash self-interrupt), FC (25-word cap, landing closer), Jared (`"The problem is"`, sardonic aside, cold open), PM Cory (`"Sure, X — but"`, `"Here's the thing"`, dash self-interrupt), Nando (first-name call-outs, every assessed agent named). Class 3: Round 3 added (falsifiable claims); steelman required in openings; judging criteria in announce. |
 | **V4.1.3** | `/debate` orchestrator overhaul: 2-round structure (opening statements → Nando interim verdict → rebuttals → final verdict). Nando names the Round 1 leader and calls out weak arguments, then is free to reverse on strong rebuttals (`VERDICT CHANGED:` / `VERDICT STANDS:`). Six reliability fixes: `spawnSync` replaces `execSync`, parallel connections via `Promise.all`, 10-second connect timeout, `ws.once` ack handler, `0o600` config file permissions, 900ms→100ms post delay. Dashboard cleared at debate start via `POST /clear` — browser refresh always shows a clean room. |
 | **V4.1.2** | Emily + PM Cory review intelligence enhancements. Emily: Pre-Implementation Gate for auth/security/PII reviews; Requirements Coverage split into Defined Criteria vs Undefined Criteria; CHALLENGE items require `Grounded in:` citations; Open Questions section for ungroundable concerns. PM Cory: Coverage Check requires per-agent file lists from reviewer citations; Question Pre-Check gate with auditable dropped-questions log; BLOCK / REQUIRED / RECOMMENDED severity tiers on Questions for Nando; Verdict Recommendation template. Both agents passed full Review Squad self-review (REVISE verdict applied and cleared). |

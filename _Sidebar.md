@@ -15,6 +15,7 @@
 * [[Self Improving Squad]]
 * [[Diff Classifier And Chunking]]
 * [[CI Headless Squad]]
+* [[Team Shared State]]
 * [[Quick and Audit]]
 * [[Custom Agents]]
 
